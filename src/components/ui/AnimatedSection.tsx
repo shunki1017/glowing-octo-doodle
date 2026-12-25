@@ -31,8 +31,8 @@ export function AnimatedSection({ children, className, delay = 0 }: AnimatedSect
     <div
       ref={ref}
       className={cn(
-        "transition-all duration-700 ease-out",
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6",
+        "transition-transform duration-700 ease-out motion-reduce:transition-none",
+        isVisible ? "translate-y-0" : "translate-y-6 motion-reduce:translate-y-0",
         className
       )}
       style={{ transitionDelay: `${delay}ms` }}

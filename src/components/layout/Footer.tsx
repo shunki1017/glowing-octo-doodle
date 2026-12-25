@@ -6,7 +6,7 @@ import { NAV_LINKS } from "@/constants/navigation";
 
 export function Footer() {
   return (
-    <footer className="bg-navy-950 text-white/60">
+    <footer className="bg-ink-950 text-white/60">
       <div className="container-wide section-padding">
         <div className="grid gap-12 md:grid-cols-3">
           {/* ブランド */}
@@ -20,7 +20,7 @@ export function Footer() {
                 className="rounded object-contain"
               />
             </Link>
-            <p className="mt-3 text-xs leading-loose tracking-widest text-white/40">
+            <p className="mt-3 text-xs leading-loose tracking-widest text-white/60">
               {SITE_CONFIG.tagline}
             </p>
             <div className="mt-6 flex gap-5">
@@ -28,7 +28,7 @@ export function Footer() {
                 href={SITE_CONFIG.sns.line}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-colors hover:text-gold-400"
+                className="transition-colors hover:text-steel-400"
                 aria-label="LINE"
               >
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
@@ -39,7 +39,7 @@ export function Footer() {
                 href={SITE_CONFIG.sns.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-colors hover:text-gold-400"
+                className="transition-colors hover:text-steel-400"
                 aria-label="Instagram"
               >
                 <Instagram size={22} />
@@ -48,7 +48,7 @@ export function Footer() {
                 href={SITE_CONFIG.sns.twitter}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-colors hover:text-gold-400"
+                className="transition-colors hover:text-steel-400"
                 aria-label="X (Twitter)"
               >
                 <Twitter size={22} />
@@ -58,26 +58,26 @@ export function Footer() {
 
           {/* 店舗情報 */}
           <div>
-            <h3 className="mb-4 text-xs font-medium tracking-[0.3em] text-white/40 uppercase">
+            <h3 className="mb-4 text-xs font-medium tracking-[0.3em] text-white/60 uppercase">
               Store Info
             </h3>
             <ul className="space-y-3 text-sm">
               <li className="flex items-start gap-3">
-                <MapPin size={14} className="mt-0.5 shrink-0 text-gold-500" />
+                <MapPin size={14} className="mt-0.5 shrink-0 text-steel-500" />
                 <span className="leading-loose">{SITE_CONFIG.address.full}</span>
               </li>
               <li className="flex items-center gap-3">
-                <Phone size={14} className="shrink-0 text-gold-500" />
-                <a href={SITE_CONFIG.telHref} className="tracking-wider transition-colors hover:text-gold-400">
+                <Phone size={14} className="shrink-0 text-steel-500" />
+                <a href={SITE_CONFIG.telHref} className="tracking-wider transition-colors hover:text-steel-400">
                   {SITE_CONFIG.tel}
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <Clock size={14} className="mt-0.5 shrink-0 text-gold-500" />
+                <Clock size={14} className="mt-0.5 shrink-0 text-steel-500" />
                 <span className="leading-loose">
                   {SITE_CONFIG.hours.display}
                   <br />
-                  <span className="text-white/40">定休日：{SITE_CONFIG.holiday}</span>
+                  <span className="text-white/60">定休日：{SITE_CONFIG.holiday}</span>
                 </span>
               </li>
             </ul>
@@ -85,7 +85,7 @@ export function Footer() {
 
           {/* メニュー */}
           <div>
-            <h3 className="mb-4 text-xs font-medium tracking-[0.3em] text-white/40 uppercase">
+            <h3 className="mb-4 text-xs font-medium tracking-[0.3em] text-white/60 uppercase">
               Menu
             </h3>
             <ul className="space-y-2">
@@ -99,7 +99,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm tracking-widest transition-colors hover:text-gold-400"
+                    className="text-sm tracking-widest transition-colors hover:text-steel-400"
                   >
                     {link.label}
                   </Link>
@@ -107,7 +107,7 @@ export function Footer() {
               ))}
             </ul>
 
-            <h3 className="mb-4 mt-8 text-xs font-medium tracking-[0.3em] text-white/40 uppercase">
+            <h3 className="mb-4 mt-8 text-xs font-medium tracking-[0.3em] text-white/60 uppercase">
               Navigation
             </h3>
             <ul className="space-y-2">
@@ -115,7 +115,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm tracking-widest transition-colors hover:text-gold-400"
+                    className="text-sm tracking-widest transition-colors hover:text-steel-400"
                   >
                     {link.label}
                   </Link>
@@ -125,7 +125,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-white/10 pt-6 text-center text-xs text-white/20">
+        <div className="mt-12 border-t border-white/10 pt-6 text-center text-xs text-white/60">
           <p>© {new Date().getFullYear()} {SITE_CONFIG.nameEn}. All rights reserved.</p>
         </div>
       </div>

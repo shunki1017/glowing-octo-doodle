@@ -9,38 +9,21 @@ interface SectionHeaderProps {
   className?: string;
 }
 
-export function SectionHeader({
-  en,
-  ja,
-  description,
-  center = false,
-  light = false,
-  className,
-}: SectionHeaderProps) {
+export function SectionHeader({ en, ja, description, center = false, light = false, className }: SectionHeaderProps) {
   return (
     <div className={cn(center && "text-center", className)}>
-      <p className="text-xs font-medium tracking-[0.4em] text-gold-500 uppercase">
-        {en}
-      </p>
       <h2
         className={cn(
-          "mt-2 text-2xl font-bold tracking-widest md:text-3xl",
-          light ? "text-white" : "text-navy-900"
+          "text-3xl font-black leading-tight tracking-tight md:text-5xl",
+          light ? "text-white" : "text-ink-950"
         )}
       >
         {ja}
       </h2>
+      <p className={cn("mt-2 font-display text-sm font-medium", light ? "text-white/60" : "text-ink-400")}>{en}</p>
       {description && (
-        <p
-          className={cn(
-            "mt-4 text-sm leading-loose",
-            light ? "text-white/60" : "text-navy-600"
-          )}
-        >
-          {description}
-        </p>
+        <p className={cn("mt-4 text-sm leading-7", light ? "text-white/70" : "text-ink-600")}>{description}</p>
       )}
-      <div className={cn("mt-4 h-px w-12 bg-gold-400", center && "mx-auto")} />
     </div>
   );
 }

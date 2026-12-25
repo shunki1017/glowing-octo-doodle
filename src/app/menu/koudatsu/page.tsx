@@ -152,10 +152,9 @@ export default function KoudatsuPage() {
       <Breadcrumb items={[{ label: "メニュー・料金", href: "/menu" }, { label: "光脱毛" }]} />
 
       {/* ヒーロー */}
-      <section className="bg-gradient-brand pt-8 pb-16 text-center">
+      <section className="bg-gradient-brand bg-no-repeat px-5 pt-8 pb-16 text-center">
         <AnimatedSection>
-          <p className="text-xs font-medium tracking-[0.5em] text-gold-400 uppercase">Hair Removal</p>
-          <h1 className="mt-4 text-3xl font-bold tracking-widest text-white md:text-4xl">
+          <h1 className="text-3xl sm:text-4xl font-black leading-tight tracking-tight text-white md:text-6xl">
             郡山のメンズ脱毛なら美men
           </h1>
           <p className="mt-4 text-sm text-white/60">
@@ -171,25 +170,25 @@ export default function KoudatsuPage() {
             <SectionHeader en="Features" ja="美menの光脱毛の特徴" />
           </AnimatedSection>
           <AnimatedSection delay={100}>
-            <p className="mt-8 text-sm leading-[2.2] text-navy-600">
-              美men（びめん）は、<strong className="text-navy-900">福島県郡山市</strong>にある
-              <strong className="text-navy-900">メンズ専門の美容サロン</strong>です。
+            <p className="mt-8 text-sm leading-[2.2] text-ink-600">
+              美men（びめん）は、<strong className="text-ink-900">福島県郡山市</strong>にある
+              <strong className="text-ink-900">メンズ専門の美容サロン</strong>です。
               「美容サロンに通いたいけど、女性スタッフに施術されるのは恥ずかしい」という男性の声から誕生した、
               完全男性スタッフ制のプライベートサロン。
               <br /><br />
               ヒゲ・ワキ・胸・背中・VIOまで、全身の光脱毛に対応。
-              高額な長期コース契約は一切なく、<strong className="text-navy-900">都度払い制</strong>で必要なときに必要な施術だけ受けられます。
-              新規初回は<strong className="text-navy-900">最大80%OFF</strong>で、Aパーツ（鼻下・あご・眉間など）が通常4,400円のところ
-              <strong className="text-navy-900">880円〜</strong>始められます。
+              高額な長期コース契約は一切なく、<strong className="text-ink-900">都度払い制</strong>で必要なときに必要な施術だけ受けられます。
+              新規初回は<strong className="text-ink-900">最大80%OFF</strong>で、Aパーツ（鼻下・あご・眉間など）が通常4,400円のところ
+              <strong className="text-ink-900">880円〜</strong>始められます。
             </p>
           </AnimatedSection>
 
           <AnimatedSection delay={200}>
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {FEATURES.map((f) => (
-                <li key={f} className="flex items-start gap-3 rounded-none border border-navy-200 bg-white p-4">
-                  <CheckCircle size={16} className="mt-0.5 shrink-0 text-gold-500" />
-                  <span className="text-sm text-navy-700">{f}</span>
+                <li key={f} className="flex items-start gap-3 rounded-none border border-ink-200 bg-white p-4">
+                  <CheckCircle size={16} className="mt-0.5 shrink-0 text-steel-500" />
+                  <span className="text-sm text-ink-700">{f}</span>
                 </li>
               ))}
             </ul>
@@ -198,7 +197,7 @@ export default function KoudatsuPage() {
       </section>
 
       {/* 料金表 */}
-      <section className="bg-navy-950 section-padding">
+      <section className="bg-ink-950 section-padding">
         <div className="container-narrow">
           <AnimatedSection>
             <SectionHeader en="Price" ja="光脱毛 料金表" light />
@@ -208,19 +207,19 @@ export default function KoudatsuPage() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-white/10 bg-white/5">
-                    <th className="px-4 py-3 text-left text-xs tracking-wider text-white/40">パーツ</th>
-                    <th className="px-4 py-3 text-left text-xs tracking-wider text-white/40">施術部位</th>
-                    <th className="px-4 py-3 text-right text-xs tracking-wider text-white/40">通常料金</th>
-                    <th className="px-4 py-3 text-right text-xs tracking-wider text-gold-400">初回料金</th>
+                    <th className="px-4 py-3 text-left text-xs tracking-wider text-white/60">パーツ</th>
+                    <th className="px-4 py-3 text-left text-xs tracking-wider text-white/60">施術部位</th>
+                    <th className="px-4 py-3 text-right text-xs tracking-wider text-white/60">通常料金</th>
+                    <th className="px-4 py-3 text-right text-xs tracking-wider text-steel-400">初回料金</th>
                   </tr>
                 </thead>
                 <tbody>
                   {PRICE_TABLE.map((row, i) => (
                     <tr key={row.name} className={`border-b border-white/10 ${i % 2 === 0 ? "" : "bg-white/3"}`}>
                       <td className="px-4 py-3 font-bold text-white">{row.name}</td>
-                      <td className="px-4 py-3 text-white/50">{row.parts}</td>
-                      <td className="px-4 py-3 text-right text-white/50">{formatPrice(row.price)}</td>
-                      <td className="px-4 py-3 text-right font-bold text-gold-400">
+                      <td className="px-4 py-3 text-white/60">{row.parts}</td>
+                      <td className="px-4 py-3 text-right text-white/60">{formatPrice(row.price)}</td>
+                      <td className="px-4 py-3 text-right font-bold text-steel-400">
                         {formatPrice(Math.floor(row.price * 0.2))}
                       </td>
                     </tr>
@@ -228,20 +227,20 @@ export default function KoudatsuPage() {
                 </tbody>
               </table>
             </div>
-            <p className="mt-4 text-xs text-white/30">※ 料金は税込。初回料金は通常料金の80%OFFを適用した価格です。</p>
+            <p className="mt-4 text-xs text-white/60">※ 料金は税込。初回料金は通常料金の80%OFFを適用した価格です。</p>
           </AnimatedSection>
 
           {/* 新規割引 */}
           <AnimatedSection delay={200}>
-            <div className="mt-10 grid grid-cols-3 gap-4">
+            <div className="mt-10 grid grid-cols-3 gap-2 sm:gap-4">
               {[
                 { label: "初回", rate: 80 },
                 { label: "2回目", rate: 60 },
                 { label: "3回目", rate: 40 },
               ].map((d) => (
-                <div key={d.label} className="border border-white/10 p-5 text-center">
-                  <p className="text-xs tracking-widest text-white/40">{d.label}</p>
-                  <p className="mt-2 text-3xl font-bold text-gold-400">{d.rate}%</p>
+                <div key={d.label} className="border border-white/10 px-1 py-5 text-center sm:px-5">
+                  <p className="text-xs tracking-widest text-white/60">{d.label}</p>
+                  <p className="mt-2 text-3xl font-bold text-steel-400">{d.rate}%</p>
                   <p className="text-sm text-white/60">OFF</p>
                 </div>
               ))}
@@ -257,9 +256,9 @@ export default function KoudatsuPage() {
             <SectionHeader en="Why BIMEN" ja="郡山でメンズ脱毛サロンを選ぶポイント" />
           </AnimatedSection>
           <AnimatedSection delay={100}>
-            <p className="mt-8 text-sm leading-[2.2] text-navy-600">
+            <p className="mt-8 text-sm leading-[2.2] text-ink-600">
               郡山市内にはいくつかの脱毛サロンがありますが、
-              <strong className="text-navy-900">メンズ専門</strong>のサロンは限られています。
+              <strong className="text-ink-900">メンズ専門</strong>のサロンは限られています。
               美men（びめん）は男性のためだけに設計されたメンズ脱毛サロンとして、
               以下のポイントで多くの郡山の男性にお選びいただいています。
             </p>
@@ -267,9 +266,9 @@ export default function KoudatsuPage() {
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {SELECTION_POINTS.map((point, i) => (
               <AnimatedSection key={point.title} delay={150 + i * 80}>
-                <div className="h-full border border-navy-200 bg-white p-6">
-                  <h3 className="font-bold tracking-wider text-navy-900">{point.title}</h3>
-                  <p className="mt-3 text-sm leading-loose text-navy-500">{point.body}</p>
+                <div className="h-full border border-ink-200 bg-white p-6">
+                  <h3 className="font-bold tracking-wider text-ink-900">{point.title}</h3>
+                  <p className="mt-3 text-sm leading-loose text-ink-500">{point.body}</p>
                 </div>
               </AnimatedSection>
             ))}
@@ -293,10 +292,10 @@ export default function KoudatsuPage() {
                 { step: "05", title: "アフターケア", body: "施術後の肌状態を確認し、次回の施術についてご案内します。" },
               ].map((item) => (
                 <li key={item.step} className="flex gap-6">
-                  <span className="text-2xl font-bold text-gold-400/40 tabular-nums">{item.step}</span>
+                  <span className="text-2xl font-bold text-ink-300 tabular-nums">{item.step}</span>
                   <div>
-                    <p className="font-bold tracking-wider text-navy-900">{item.title}</p>
-                    <p className="mt-1 text-sm leading-loose text-navy-500">{item.body}</p>
+                    <p className="font-bold tracking-wider text-ink-900">{item.title}</p>
+                    <p className="mt-1 text-sm leading-loose text-ink-500">{item.body}</p>
                   </div>
                 </li>
               ))}
@@ -314,9 +313,9 @@ export default function KoudatsuPage() {
           <AnimatedSection delay={100}>
             <dl className="mt-10 space-y-6">
               {FAQS.map((faq) => (
-                <div key={faq.q} className="border border-navy-200 bg-white p-6">
-                  <dt className="font-bold tracking-wide text-navy-900">Q. {faq.q}</dt>
-                  <dd className="mt-3 text-sm leading-loose text-navy-500">A. {faq.a}</dd>
+                <div key={faq.q} className="border border-ink-200 bg-white p-6">
+                  <dt className="font-bold tracking-wide text-ink-900">Q. {faq.q}</dt>
+                  <dd className="mt-3 text-sm leading-loose text-ink-500">A. {faq.a}</dd>
                 </div>
               ))}
             </dl>
@@ -341,13 +340,13 @@ export default function KoudatsuPage() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="flex items-center justify-between border border-navy-200 bg-cream p-4 transition-colors hover:border-gold-400/50"
+                  className="flex items-center justify-between border border-ink-200 bg-cream p-4 transition-colors hover:border-steel-400/50"
                 >
                   <div>
-                    <p className="text-sm font-bold text-navy-900">{item.label}</p>
-                    <p className="text-xs text-navy-400">{item.sub}</p>
+                    <p className="text-sm font-bold text-ink-900">{item.label}</p>
+                    <p className="text-xs text-ink-400">{item.sub}</p>
                   </div>
-                  <ArrowRight size={16} className="text-gold-500" />
+                  <ArrowRight size={16} className="text-steel-500" />
                 </Link>
               ))}
             </div>

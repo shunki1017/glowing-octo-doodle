@@ -86,10 +86,9 @@ export default function DepPage() {
       <Breadcrumb items={[{ label: "メニュー・料金", href: "/menu" }, { label: "DEP・痩身" }]} />
 
       {/* ヒーロー */}
-      <section className="bg-gradient-brand pt-8 pb-16 text-center">
+      <section className="bg-gradient-brand bg-no-repeat px-5 pt-8 pb-16 text-center">
         <AnimatedSection>
-          <p className="text-xs font-medium tracking-[0.5em] text-gold-400 uppercase">DEP &amp; Body Slimming</p>
-          <h1 className="mt-4 text-3xl font-bold tracking-widest text-white md:text-4xl">
+          <h1 className="text-3xl sm:text-4xl font-black leading-tight tracking-tight text-white md:text-6xl">
             DEP・痩身
           </h1>
           <p className="mt-4 text-sm text-white/60">
@@ -105,11 +104,11 @@ export default function DepPage() {
             <SectionHeader en="DEP" ja="DEP（ダーマエレクトロポレーション）" />
           </AnimatedSection>
           <AnimatedSection delay={100}>
-            <p className="mt-8 text-sm leading-[2.2] text-navy-600">
-              <strong className="text-navy-900">DEP（ダーマエレクトロポレーション）</strong>は、
+            <p className="mt-8 text-sm leading-[2.2] text-ink-600">
+              <strong className="text-ink-900">DEP（ダーマエレクトロポレーション）</strong>は、
               電気パルスを使って皮膚に微細な通路を作り、
-              ビタミンCやヒアルロン酸などの有効成分を<strong className="text-navy-900">肌の深部まで直接届ける</strong>最新技術。
-              美menは<strong className="text-navy-900">福島県のメンズサロンとして初導入</strong>しました。
+              ビタミンCやヒアルロン酸などの有効成分を<strong className="text-ink-900">肌の深部まで直接届ける</strong>最新技術。
+              美menは<strong className="text-ink-900">福島県のメンズサロンとして初導入</strong>しました。
               <br /><br />
               針を使わないため痛みはなく、施術直後からハリや透明感の変化を実感できる方も多いです。
               郡山市で最先端のスキンケアを体験したい男性に選ばれています。
@@ -125,9 +124,9 @@ export default function DepPage() {
                 "都度払い・コース不要",
                 "導入価格で提供中",
               ].map((f) => (
-                <li key={f} className="flex items-start gap-3 border border-navy-200 bg-white p-4">
-                  <CheckCircle size={16} className="mt-0.5 shrink-0 text-gold-500" />
-                  <span className="text-sm text-navy-700">{f}</span>
+                <li key={f} className="flex items-start gap-3 border border-ink-200 bg-white p-4">
+                  <CheckCircle size={16} className="mt-0.5 shrink-0 text-steel-500" />
+                  <span className="text-sm text-ink-700">{f}</span>
                 </li>
               ))}
             </ul>
@@ -136,7 +135,7 @@ export default function DepPage() {
       </section>
 
       {/* 料金表 */}
-      <section className="bg-navy-950 section-padding">
+      <section className="bg-ink-950 section-padding">
         <div className="container-narrow">
           <AnimatedSection>
             <SectionHeader en="Price" ja="料金表" light />
@@ -153,24 +152,24 @@ export default function DepPage() {
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       {item.badge && (
-                        <span className="mb-2 inline-block bg-gold-400 px-2 py-0.5 text-xs font-bold text-navy-950">
+                        <span className="mb-2 inline-block bg-steel-400 px-2 py-0.5 text-xs font-bold text-ink-950">
                           {item.badge}
                         </span>
                       )}
                       <p className="font-bold tracking-wide text-white">{item.name}</p>
-                      <p className="mt-1 text-xs text-white/40">{item.desc}</p>
+                      <p className="mt-1 text-xs text-white/60">{item.desc}</p>
                     </div>
                     <div className="text-right shrink-0">
                       {item.original && (
-                        <p className="text-xs text-white/30 line-through">{formatPrice(item.original)}</p>
+                        <p className="text-xs text-white/60 line-through">{formatPrice(item.original)}</p>
                       )}
-                      <p className="text-xl font-bold text-gold-400">{formatPrice(item.price)}</p>
+                      <p className="text-xl font-bold text-steel-400">{formatPrice(item.price)}</p>
                     </div>
                   </div>
                 </div>
               ))}
             </div>
-            <p className="mt-4 text-xs text-white/30">※ 料金は税込。都度払い制で高額なコース契約はありません。</p>
+            <p className="mt-4 text-xs text-white/60">※ 料金は税込。都度払い制で高額なコース契約はありません。</p>
           </AnimatedSection>
         </div>
       </section>
@@ -184,9 +183,9 @@ export default function DepPage() {
           <AnimatedSection delay={100}>
             <dl className="mt-10 space-y-6">
               {FAQS.map((faq) => (
-                <div key={faq.q} className="border border-navy-200 bg-white p-6">
-                  <dt className="font-bold tracking-wide text-navy-900">Q. {faq.q}</dt>
-                  <dd className="mt-3 text-sm leading-loose text-navy-500">A. {faq.a}</dd>
+                <div key={faq.q} className="border border-ink-200 bg-white p-6">
+                  <dt className="font-bold tracking-wide text-ink-900">Q. {faq.q}</dt>
+                  <dd className="mt-3 text-sm leading-loose text-ink-500">A. {faq.a}</dd>
                 </div>
               ))}
             </dl>
@@ -211,13 +210,13 @@ export default function DepPage() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="flex items-center justify-between border border-navy-200 bg-cream p-4 transition-colors hover:border-gold-400/50"
+                  className="flex items-center justify-between border border-ink-200 bg-cream p-4 transition-colors hover:border-steel-400/50"
                 >
                   <div>
-                    <p className="text-sm font-bold text-navy-900">{item.label}</p>
-                    <p className="text-xs text-navy-400">{item.sub}</p>
+                    <p className="text-sm font-bold text-ink-900">{item.label}</p>
+                    <p className="text-xs text-ink-400">{item.sub}</p>
                   </div>
-                  <ArrowRight size={16} className="text-gold-500" />
+                  <ArrowRight size={16} className="text-steel-500" />
                 </Link>
               ))}
             </div>

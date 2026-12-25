@@ -220,3 +220,11 @@ export const MENU_CATEGORIES: MenuCategory[] = [
     ],
   },
 ];
+
+export const DETAIL_PAGE_MAP: Record<string, string> = {
+  "hair-removal": "/menu/koudatsu",
+  "hbl": "/menu/hbl",
+  "whitening": "/menu/whitening",
+  "skincare": "/menu/skincare",
+  "dep": "/menu/dep",
+};

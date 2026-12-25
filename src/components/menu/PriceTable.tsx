@@ -1,19 +1,11 @@
 import { Zap, Sparkles, Smile, Activity, ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { MENU_CATEGORIES } from "@/constants/menu";
+import { DETAIL_PAGE_MAP, MENU_CATEGORIES } from "@/constants/menu";
 import { MenuCard } from "./MenuCard";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
 import { Badge } from "@/components/ui/Badge";
 import { calcDiscountedPrice, formatPrice } from "@/lib/utils";
 import type { IconName } from "@/types/menu";
-
-const DETAIL_PAGE_MAP: Record<string, string> = {
-  "hair-removal": "/menu/koudatsu",
-  "hbl": "/menu/hbl",
-  "whitening": "/menu/whitening",
-  "skincare": "/menu/skincare",
-  "dep": "/menu/dep",
-};
 
 const ICON_MAP: Record<IconName, React.ElementType> = {
   zap: Zap,
@@ -31,27 +23,27 @@ export function PriceTable() {
           <AnimatedSection key={category.id} delay={i * 100}>
             <div id={category.id} className="scroll-mt-24">
               {/* カテゴリヘッダー */}
-              <div className="flex items-center gap-4 border-b-2 border-navy-950 pb-4">
-                <div className="rounded-full bg-navy-950 p-3 text-gold-400">
+              <div className="flex items-center gap-4 border-b-2 border-ink-950 pb-4">
+                <div className="rounded-full bg-ink-950 p-3 text-steel-400">
                   <Icon size={18} />
                 </div>
                 <div>
-                  <p className="text-[10px] tracking-[0.3em] text-navy-400 uppercase">
+                  <p className="text-[10px] tracking-[0.3em] text-ink-400 uppercase">
                     {category.nameEn}
                   </p>
-                  <h2 className="text-xl font-bold tracking-wider text-navy-900">
+                  <h2 className="text-xl font-bold tracking-wider text-ink-900">
                     {category.name}
                   </h2>
                 </div>
               </div>
 
-              <p className="mt-4 text-sm leading-loose text-navy-500">
+              <p className="mt-4 text-sm leading-loose text-ink-500">
                 {category.description}
               </p>
               {DETAIL_PAGE_MAP[category.id] && (
                 <Link
                   href={DETAIL_PAGE_MAP[category.id]}
-                  className="mt-3 inline-flex items-center gap-1 text-xs text-gold-600 hover:underline"
+                  className="mt-3 inline-flex items-center gap-1 text-xs text-steel-600 hover:underline"
                 >
                   詳細ページを見る
                   <ArrowRight size={12} />
@@ -67,7 +59,7 @@ export function PriceTable() {
 
               {/* 新規割引 */}
               {category.newClientDiscount && (
-                <div className="mt-6 bg-navy-950 p-6">
+                <div className="mt-6 bg-ink-950 p-6">
                   <div className="flex items-center gap-2">
                     <Badge variant="gold">新規限定</Badge>
                     <p className="text-sm font-bold tracking-widest text-white">
@@ -77,11 +69,11 @@ export function PriceTable() {
                   <div className="mt-4 grid grid-cols-3 gap-3">
                     {category.newClientDiscount.map((d) => (
                       <div key={d.session} className="border border-white/10 p-3 text-center">
-                        <p className="text-xs text-white/40">{d.session}回目</p>
-                        <p className="mt-1 text-lg font-bold text-gold-400">
+                        <p className="text-xs text-white/60">{d.session}回目</p>
+                        <p className="mt-1 text-lg font-bold text-steel-400">
                           {d.discountRate}% OFF
                         </p>
-                        <p className="mt-1 text-xs text-white/30">
+                        <p className="mt-1 text-xs text-white/60">
                           例：{formatPrice(calcDiscountedPrice(4400, d.discountRate))}〜
                         </p>
                       </div>

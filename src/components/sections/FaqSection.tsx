@@ -41,23 +41,23 @@ const FAQS = [
 function FaqItem({ question, answer }: { question: string; answer: string }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="border-b border-navy-200 last:border-b-0">
+    <div className="border-b border-ink-200 last:border-b-0">
       <button
         onClick={() => setOpen(!open)}
         className="flex w-full items-center justify-between py-5 text-left"
         aria-expanded={open}
       >
-        <span className="text-sm font-bold tracking-wide text-navy-900 pr-4">
+        <span className="text-sm font-bold tracking-wide text-ink-900 pr-4">
           {question}
         </span>
         {open ? (
-          <Minus size={16} className="shrink-0 text-gold-500" />
+          <Minus size={16} className="shrink-0 text-steel-500" />
         ) : (
-          <Plus size={16} className="shrink-0 text-gold-500" />
+          <Plus size={16} className="shrink-0 text-steel-500" />
         )}
       </button>
       {open && (
-        <p className="pb-5 text-sm leading-loose text-navy-500">{answer}</p>
+        <p className="pb-5 text-sm leading-loose text-ink-500">{answer}</p>
       )}
     </div>
   );

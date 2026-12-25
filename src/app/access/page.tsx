@@ -33,10 +33,9 @@ export default function AccessPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       {/* ページヒーロー */}
-      <section className="bg-gradient-brand pt-32 pb-16 text-center">
+      <section className="bg-gradient-brand bg-no-repeat px-5 pt-32 pb-16 text-center">
         <AnimatedSection>
-          <p className="text-xs font-medium tracking-[0.5em] text-gold-400 uppercase">Access</p>
-          <h1 className="mt-4 text-3xl font-bold tracking-widest text-white md:text-4xl">
+          <h1 className="text-3xl sm:text-4xl font-black leading-tight tracking-tight text-white md:text-6xl">
             アクセス
           </h1>
         </AnimatedSection>

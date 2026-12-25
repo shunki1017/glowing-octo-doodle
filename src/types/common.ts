@@ -7,6 +7,7 @@ export type FeatureIconName =
   | "clock";
 
 export interface Feature {
+  headline: string;
   id: string;
   icon: FeatureIconName;
   title: string;

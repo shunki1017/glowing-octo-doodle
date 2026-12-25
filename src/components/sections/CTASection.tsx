@@ -5,16 +5,15 @@ import { AnimatedSection } from "@/components/ui/AnimatedSection";
 
 export function CTASection() {
   return (
-    <section className="bg-gradient-brand section-padding">
-      <div className="container-narrow text-center">
+    <section className="bg-gradient-brand px-5 py-28 sm:px-8 md:py-44">
+      <div className="container-wide text-center">
         <AnimatedSection>
-          <p className="text-xs font-medium tracking-[0.5em] text-gold-400 uppercase">
-            Reservation
-          </p>
-          <h2 className="mt-4 text-2xl font-bold tracking-widest text-white md:text-3xl">
-            まずは無料カウンセリングへ
+          <h2 className="text-4xl font-black leading-tight tracking-tight text-white md:text-7xl">
+            まずは無料
+            <br className="md:hidden" />
+            カウンセリングへ
           </h2>
-          <p className="mt-4 text-sm leading-loose text-white/50">
+          <p className="mt-4 text-sm leading-loose text-white/70">
             初めての方も安心。施術内容・料金・効果について、
             <br className="hidden sm:block" />
             男性スタッフが丁寧にご説明します。
@@ -36,9 +35,9 @@ export function CTASection() {
             </a>
           </div>
 
-          <p className="mt-6 text-xs text-white/30">
+          <p className="mt-6 text-sm text-white/60">
             お電話でもご予約を承ります：
-            <a href={SITE_CONFIG.telHref} className="ml-1 text-white/50 hover:text-gold-400 transition-colors">
+            <a href={SITE_CONFIG.telHref} className="ml-1 text-white hover:text-steel-400 transition-colors">
               {SITE_CONFIG.tel}
             </a>
           </p>

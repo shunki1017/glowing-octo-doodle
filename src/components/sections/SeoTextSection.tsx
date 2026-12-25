@@ -15,23 +15,23 @@ export function SeoTextSection() {
         </AnimatedSection>
 
         <AnimatedSection delay={100}>
-          <div className="mt-8 space-y-6 text-sm leading-[2.2] text-navy-600">
+          <div className="mt-8 space-y-6 text-sm leading-[2.2] text-ink-600">
             <p>
               福島県郡山市でメンズ脱毛をお探しなら、メンズ専門美容サロン
-              <strong className="text-navy-900">美men（びめん）</strong>にお任せください。
+              <strong className="text-ink-900">美men（びめん）</strong>にお任せください。
               郡山市菜根エリアに位置し、光脱毛をはじめとした男性向けの美容メニューを幅広くご用意しています。
             </p>
             <p>
               「脱毛に通いたいけど、女性スタッフだと恥ずかしい」「郡山市内でメンズ脱毛ができるサロンが見つからない」
               そんなお悩みを解決するために、美menは
-              <strong className="text-navy-900">完全男性スタッフ制</strong>を採用。
+              <strong className="text-ink-900">完全男性スタッフ制</strong>を採用。
               カウンセリングから施術まですべて男性が対応するので、ヒゲ脱毛はもちろん、VIO脱毛も安心して受けられます。
             </p>
             <p>
-              料金は<strong className="text-navy-900">都度払い制</strong>で、
+              料金は<strong className="text-ink-900">都度払い制</strong>で、
               高額なコース契約は一切不要。Aパーツ（鼻下・あご・眉間など）は
-              <strong className="text-navy-900">通常4,400円</strong>のところ、
-              新規初回は<strong className="text-navy-900">80%OFFの880円</strong>から始められます。
+              <strong className="text-ink-900">通常4,400円</strong>のところ、
+              新規初回は<strong className="text-ink-900">80%OFFの880円</strong>から始められます。
               夜22時まで営業しているので、仕事帰りにも通いやすい郡山のメンズ脱毛サロンです。
             </p>
           </div>
@@ -41,7 +41,7 @@ export function SeoTextSection() {
           <div className="mt-8 flex justify-center">
             <Link
               href="/menu/koudatsu"
-              className="inline-flex items-center gap-2 border border-navy-200 bg-white px-6 py-3 text-sm font-medium tracking-wider text-navy-900 transition-colors hover:border-gold-400/50 hover:text-gold-600"
+              className="inline-flex items-center gap-2 border border-ink-200 bg-white px-6 py-3 text-sm font-medium tracking-wider text-ink-900 transition-colors hover:border-steel-400/50 hover:text-steel-600"
             >
               光脱毛の詳細・料金を見る
               <ArrowRight size={14} />

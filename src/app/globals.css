@@ -3,74 +3,61 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --font-noto-sans-jp: "Noto Sans JP", sans-serif;
-    --font-inter: "Inter", sans-serif;
-    --font-cormorant: "Cormorant Garamond", serif;
-  }
-
   html {
     scroll-behavior: smooth;
   }
 
   body {
-    @apply bg-cream text-navy-900 antialiased;
+    @apply bg-cream text-ink-900 antialiased;
+    font-feature-settings: "palt";
   }
 
-  /* スクロールバーのカスタマイズ */
-  ::-webkit-scrollbar {
-    width: 6px;
+  /* 見出しと短い文を文節で改行する */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    word-break: auto-phrase;
   }
-  ::-webkit-scrollbar-track {
-    @apply bg-navy-950;
+
+  ::selection {
+    @apply bg-ink-950 text-white;
   }
-  ::-webkit-scrollbar-thumb {
-    @apply bg-gold-500 rounded-full;
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
-/* テックグラデーションスタイル */
-.bg-grid-tech {
-  background-image:
-    linear-gradient(rgba(34, 211, 238, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(34, 211, 238, 0.04) 1px, transparent 1px);
-  background-size: 60px 60px;
+/* スクロールでヒーローの文字が光に溶ける */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-copy {
+      animation: heroCopyOut linear both;
+      animation-timeline: scroll(root);
+      animation-range: 15vh 65vh;
+    }
+  }
 }
 
-.particle-dot {
-  position: absolute;
-  border-radius: 50%;
-  background: rgba(34, 211, 238, 0.7);
-  animation: particleFloat 6s ease-in-out infinite;
-  pointer-events: none;
-}
-
-@keyframes particleFloat {
-  0%, 100% { opacity: 0; transform: translateY(0) scale(0); }
-  25% { opacity: 0.8; transform: translateY(-15px) scale(1); }
-  75% { opacity: 0.3; transform: translateY(-50px) scale(0.5); }
-}
-
-.scan-line {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.35), transparent);
-  animation: scanDown 10s linear infinite;
-  pointer-events: none;
-  z-index: 1;
-}
-
-@keyframes scanDown {
-  0% { top: 0%; }
-  100% { top: 100%; }
+@keyframes heroCopyOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4rem);
+  }
 }
 
 @layer components {
   .section-padding {
-    @apply px-4 py-16 sm:px-6 md:py-24 lg:px-8;
+    @apply px-5 py-16 sm:px-8 md:py-24 lg:px-12;
   }
 
   .container-narrow {
@@ -81,28 +68,23 @@
     @apply mx-auto max-w-7xl;
   }
 
-  .heading-display {
-    @apply font-display text-4xl font-light tracking-widest md:text-5xl lg:text-6xl;
+  /* 幅広の欧文・数字 */
+  .numeral {
+    @apply font-display font-extrabold tabular-nums;
+    font-stretch: 125%;
+    letter-spacing: -0.04em;
   }
 
-  .heading-section {
-    @apply text-2xl font-bold tracking-widest md:text-3xl;
-  }
-
-  .gold-underline {
-    @apply relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:bg-gold-400;
+  .btn-primary,
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-4 text-sm font-bold transition-colors duration-200;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-none bg-gradient-gold px-8 py-4
-           font-semibold tracking-widest text-navy-950 transition-all duration-300
-           hover:opacity-90 hover:shadow-lg hover:shadow-gold-400/20;
+    @apply bg-white text-ink-950 ring-1 ring-inset ring-ink-950 hover:bg-ink-950 hover:text-white hover:ring-white;
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-none border border-gold-400 px-8 py-4
-           font-semibold tracking-widest text-gold-400 transition-all duration-300
-           hover:bg-gold-400 hover:text-navy-950;
+    @apply border border-white/50 text-white hover:border-white hover:bg-white hover:text-ink-950;
   }
 }
-

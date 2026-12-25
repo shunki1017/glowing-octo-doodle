@@ -19,9 +19,9 @@ export function Button({
       className={cn(
         "inline-flex items-center justify-center gap-2 font-semibold tracking-widest transition-all duration-300",
         {
-          primary: "bg-gradient-gold text-navy-950 hover:opacity-90 hover:shadow-lg hover:shadow-gold-400/20",
-          outline: "border border-gold-400 text-gold-400 hover:bg-gold-400 hover:text-navy-950",
-          ghost: "text-white/70 hover:text-gold-400",
+          primary: "bg-gradient-steel text-ink-950 hover:opacity-90 hover:shadow-lg hover:shadow-steel-400/20",
+          outline: "border border-steel-400 text-steel-400 hover:bg-steel-400 hover:text-ink-950",
+          ghost: "text-white/70 hover:text-steel-400",
         }[variant],
         {
           sm: "px-5 py-2.5 text-xs",

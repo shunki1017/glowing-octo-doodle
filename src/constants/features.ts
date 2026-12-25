@@ -3,6 +3,7 @@ import type { Feature } from "@/types/common";
 export const FEATURES: Feature[] = [
   {
     id: "men-only",
+    headline: "男だけ。",
     icon: "users",
     title: "完全男性スタッフ",
     titleEn: "Men Staff Only",
@@ -11,6 +12,7 @@ export const FEATURES: Feature[] = [
   },
   {
     id: "no-contract",
+    headline: "契約なし。",
     icon: "shield-check",
     title: "高額契約なし",
     titleEn: "No Long-term Contract",
@@ -19,6 +21,7 @@ export const FEATURES: Feature[] = [
   },
   {
     id: "low-pain",
+    headline: "痛み、少なめ。",
     icon: "zap-off",
     title: "痛みが少ない光脱毛",
     titleEn: "Low-pain Technology",
@@ -27,6 +30,7 @@ export const FEATURES: Feature[] = [
   },
   {
     id: "first-in-fukushima",
+    headline: "県内メンズ初。",
     icon: "award",
     title: "福島県メンズサロン初導入",
     titleEn: "First in Fukushima",
@@ -35,6 +39,7 @@ export const FEATURES: Feature[] = [
   },
   {
     id: "parking",
+    headline: "駐車場あり。",
     icon: "car",
     title: "駐車場完備",
     titleEn: "Parking Available",
@@ -43,6 +48,7 @@ export const FEATURES: Feature[] = [
   },
   {
     id: "late-night",
+    headline: "夜22時まで。",
     icon: "clock",
     title: "夜22時まで営業",
     titleEn: "Open Until 22:00",

@@ -36,15 +36,12 @@ export default function MenuPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       {/* ページヒーロー */}
-      <section className="bg-gradient-brand pt-32 pb-16 text-center">
+      <section className="bg-gradient-brand bg-no-repeat px-5 pt-32 pb-16 text-center">
         <AnimatedSection>
-          <p className="text-xs font-medium tracking-[0.5em] text-gold-400 uppercase">
-            Menu &amp; Price
-          </p>
-          <h1 className="mt-4 text-3xl font-bold tracking-widest text-white md:text-4xl">
+          <h1 className="text-3xl sm:text-4xl font-black leading-tight tracking-tight text-white md:text-6xl">
             メニュー・料金
           </h1>
-          <p className="mt-4 text-sm text-white/40">
+          <p className="mt-4 text-sm text-white/60">
             すべてのメニューは都度払い。高額なコース契約は一切ありません。
           </p>
         </AnimatedSection>
@@ -55,7 +52,7 @@ export default function MenuPage() {
             <Link
               key={cat.id}
               href={`#${cat.id}`}
-              className="border border-white/20 px-4 py-2 text-xs tracking-wider text-white/60 transition-colors hover:border-gold-400/50 hover:text-gold-400"
+              className="border border-white/20 px-4 py-2 text-xs tracking-wider text-white/60 transition-colors hover:border-steel-400/50 hover:text-steel-400"
             >
               {cat.name}
             </Link>
@@ -70,7 +67,7 @@ export default function MenuPage() {
 
           {/* 注意書き */}
           <AnimatedSection>
-            <div className="mt-16 border border-navy-200 p-6 text-xs leading-loose text-navy-400">
+            <div className="mt-16 border border-ink-200 p-6 text-xs leading-loose text-ink-400">
               <ul className="list-disc space-y-1 pl-4">
                 <li>料金は税込表示です。</li>
                 <li>新規割引は1パーツごとに適用されます（複数パーツ同時施術の場合も各パーツに適用）。</li>

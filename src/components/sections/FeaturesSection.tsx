@@ -1,61 +1,49 @@
-import {
-  Users, ShieldCheck, ZapOff, Award, Car, Clock,
-} from "lucide-react";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import { FEATURES } from "@/constants/features";
-import { SectionHeader } from "@/components/ui/SectionHeader";
-import { AnimatedSection } from "@/components/ui/AnimatedSection";
-import type { FeatureIconName } from "@/types/common";
+import { cn } from "@/lib/utils";
 
-const ICON_MAP: Record<FeatureIconName, React.ElementType> = {
-  "users": Users,
-  "shield-check": ShieldCheck,
-  "zap-off": ZapOff,
-  "award": Award,
-  "car": Car,
-  "clock": Clock,
-};
-
+/** 画面の中央に来た理由だけが、光が当たったように黒く浮かぶ */
 export function FeaturesSection() {
-  return (
-    <section className="bg-navy-950 section-padding">
-      <div className="container-wide">
-        <AnimatedSection>
-          <SectionHeader
-            en="Why Choose Us"
-            ja="選ばれる理由"
-            description="男性のためだけに設計された、こだわりのサロン環境。"
-            center
-            light
-          />
-        </AnimatedSection>
+  const listRef = useRef<HTMLUListElement>(null);
+  const [active, setActive] = useState(0);
 
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map((feature, i) => {
-            const Icon = ICON_MAP[feature.icon];
-            return (
-              <AnimatedSection key={feature.id} delay={i * 80}>
-                <div className="group border border-white/10 bg-white/5 p-8 backdrop-blur-sm transition-all duration-300 hover:border-cyan-400/40 hover:bg-cyan-400/5 hover:shadow-[0_0_30px_rgba(34,211,238,0.05)]">
-                  <div className="flex items-start gap-4">
-                    <div className="shrink-0 rounded-full border border-cyan-400/30 p-2.5 text-cyan-400 transition-all duration-300 group-hover:border-cyan-400 group-hover:bg-cyan-400/10 group-hover:shadow-[0_0_15px_rgba(34,211,238,0.2)]">
-                      <Icon size={18} />
-                    </div>
-                    <div>
-                      <p className="text-[10px] tracking-[0.3em] text-cyan-500/70 uppercase">
-                        {feature.titleEn}
-                      </p>
-                      <h3 className="mt-1 text-base font-bold tracking-wider text-white">
-                        {feature.title}
-                      </h3>
-                      <p className="mt-3 text-xs leading-loose text-white/50">
-                        {feature.description}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </AnimatedSection>
-            );
-          })}
-        </div>
+  useEffect(() => {
+    const rows = Array.from(listRef.current?.children ?? []);
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(rows.indexOf(e.target));
+      },
+      { rootMargin: "-49% 0px -49% 0px" }
+    );
+    rows.forEach((r) => io.observe(r));
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <section className="relative -mt-[35vh] bg-[linear-gradient(transparent_35vh,#fff_35vh)] px-5 pb-24 pt-[18vh] motion-reduce:mt-0 motion-reduce:bg-white sm:px-8 md:pb-40 lg:px-12">
+      <div className="container-wide">
+        <h2 className="text-base font-bold text-ink-900 md:text-lg">美menが選ばれる理由</h2>
+        <ul ref={listRef} className="mt-8 md:mt-12">
+          {FEATURES.map((feature, i) => (
+            <li
+              key={feature.id}
+              className={cn(
+                "grid gap-3 py-6 transition-colors duration-500 md:grid-cols-[1.7fr_1fr] md:items-center md:gap-12 md:py-7",
+                i === active ? "text-ink-950" : "text-ink-300"
+              )}
+            >
+              <p className="text-[clamp(2.75rem,8.4vw,7.75rem)] font-black leading-[1.05] tracking-[-0.04em]">
+                {feature.headline}
+              </p>
+              <div>
+                <h3 className="font-bold text-ink-950">{feature.title}</h3>
+                <p className="mt-2 max-w-md text-sm leading-7 text-ink-500">{feature.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

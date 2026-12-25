@@ -87,10 +87,9 @@ export default function WhiteningPage() {
       <Breadcrumb items={[{ label: "メニュー・料金", href: "/menu" }, { label: "セルフホワイトニング" }]} />
 
       {/* ヒーロー */}
-      <section className="bg-gradient-brand pt-8 pb-16 text-center">
+      <section className="bg-gradient-brand bg-no-repeat px-5 pt-8 pb-16 text-center">
         <AnimatedSection>
-          <p className="text-xs font-medium tracking-[0.5em] text-gold-400 uppercase">Self Whitening</p>
-          <h1 className="mt-4 text-3xl font-bold tracking-widest text-white md:text-4xl">
+          <h1 className="text-3xl sm:text-4xl font-black leading-tight tracking-tight text-white md:text-6xl">
             セルフホワイトニング
           </h1>
           <p className="mt-4 text-sm text-white/60">
@@ -106,12 +105,12 @@ export default function WhiteningPage() {
             <SectionHeader en="About" ja="セルフホワイトニングとは" />
           </AnimatedSection>
           <AnimatedSection delay={100}>
-            <p className="mt-8 text-sm leading-[2.2] text-navy-600">
+            <p className="mt-8 text-sm leading-[2.2] text-ink-600">
               歯の白さは、清潔感や若々しい印象に直結します。
               美menのセルフホワイトニングは、専用のホワイトニング剤とLED照射機器を使い、
-              <strong className="text-navy-900">約20分の施術</strong>で手軽に白い歯を目指せるメニューです。
+              <strong className="text-ink-900">約20分の施術</strong>で手軽に白い歯を目指せるメニューです。
               <br /><br />
-              歯科でのホワイトニングと比べて、<strong className="text-navy-900">痛みが少なく費用も抑えられる</strong>のが特徴。
+              歯科でのホワイトニングと比べて、<strong className="text-ink-900">痛みが少なく費用も抑えられる</strong>のが特徴。
               郡山市内で気軽にホワイトニングを始めたい男性に人気のメニューです。
               脱毛施術との組み合わせで、トータルな清潔感アップも可能です。
             </p>
@@ -126,9 +125,9 @@ export default function WhiteningPage() {
                 "都度払い・コース不要",
                 "脱毛との組み合わせもOK",
               ].map((f) => (
-                <li key={f} className="flex items-start gap-3 border border-navy-200 bg-white p-4">
-                  <CheckCircle size={16} className="mt-0.5 shrink-0 text-gold-500" />
-                  <span className="text-sm text-navy-700">{f}</span>
+                <li key={f} className="flex items-start gap-3 border border-ink-200 bg-white p-4">
+                  <CheckCircle size={16} className="mt-0.5 shrink-0 text-steel-500" />
+                  <span className="text-sm text-ink-700">{f}</span>
                 </li>
               ))}
             </ul>
@@ -137,18 +136,18 @@ export default function WhiteningPage() {
       </section>
 
       {/* 料金 */}
-      <section className="bg-navy-950 section-padding">
+      <section className="bg-ink-950 section-padding">
         <div className="container-narrow">
           <AnimatedSection>
             <SectionHeader en="Price" ja="料金" light />
           </AnimatedSection>
           <AnimatedSection delay={100}>
-            <div className="mt-10 border border-gold-400/50 bg-white/5 p-8 text-center">
-              <p className="text-xs tracking-widest text-white/40">セルフホワイトニング（20分照射）</p>
-              <p className="mt-4 text-5xl font-bold text-gold-400">{formatPrice(5500)}</p>
-              <p className="mt-2 text-xs text-white/40">税込 / 1回</p>
+            <div className="mt-10 border border-steel-400/50 bg-white/5 p-8 text-center">
+              <p className="text-xs tracking-widest text-white/60">セルフホワイトニング（20分照射）</p>
+              <p className="mt-4 text-5xl font-bold text-steel-400">{formatPrice(5500)}</p>
+              <p className="mt-2 text-xs text-white/60">税込 / 1回</p>
             </div>
-            <p className="mt-4 text-xs text-white/30">※ 料金は税込。都度払い制で高額なコース契約はありません。</p>
+            <p className="mt-4 text-xs text-white/60">※ 料金は税込。都度払い制で高額なコース契約はありません。</p>
           </AnimatedSection>
         </div>
       </section>
@@ -162,9 +161,9 @@ export default function WhiteningPage() {
           <AnimatedSection delay={100}>
             <dl className="mt-10 space-y-6">
               {FAQS.map((faq) => (
-                <div key={faq.q} className="border border-navy-200 bg-white p-6">
-                  <dt className="font-bold tracking-wide text-navy-900">Q. {faq.q}</dt>
-                  <dd className="mt-3 text-sm leading-loose text-navy-500">A. {faq.a}</dd>
+                <div key={faq.q} className="border border-ink-200 bg-white p-6">
+                  <dt className="font-bold tracking-wide text-ink-900">Q. {faq.q}</dt>
+                  <dd className="mt-3 text-sm leading-loose text-ink-500">A. {faq.a}</dd>
                 </div>
               ))}
             </dl>
@@ -189,13 +188,13 @@ export default function WhiteningPage() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="flex items-center justify-between border border-navy-200 bg-cream p-4 transition-colors hover:border-gold-400/50"
+                  className="flex items-center justify-between border border-ink-200 bg-cream p-4 transition-colors hover:border-steel-400/50"
                 >
                   <div>
-                    <p className="text-sm font-bold text-navy-900">{item.label}</p>
-                    <p className="text-xs text-navy-400">{item.sub}</p>
+                    <p className="text-sm font-bold text-ink-900">{item.label}</p>
+                    <p className="text-xs text-ink-400">{item.sub}</p>
                   </div>
-                  <ArrowRight size={16} className="text-gold-500" />
+                  <ArrowRight size={16} className="text-steel-500" />
                 </Link>
               ))}
             </div>

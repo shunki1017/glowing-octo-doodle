@@ -25,11 +25,11 @@ export function Header() {
         className={cn(
           "fixed top-0 z-50 w-full transition-all duration-500",
           isScrolled
-            ? "bg-navy-950/95 backdrop-blur-md shadow-lg shadow-black/20"
+            ? "bg-ink-950/95 backdrop-blur-md"
             : "bg-transparent"
         )}
       >
-        <div className="container-wide flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-[86rem] items-center justify-between px-5 sm:px-8 lg:px-12">
           {/* ロゴ */}
           <Link href="/" className="flex items-center">
             <Image
@@ -47,7 +47,7 @@ export function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-xs font-medium tracking-[0.2em] text-white/70 transition-colors hover:text-gold-400"
+                className="font-display text-[13px] font-semibold tracking-wide text-white/80 transition-colors hover:text-steel-400"
               >
                 {link.label}
               </Link>
@@ -58,13 +58,13 @@ export function Header() {
           <div className="flex items-center gap-4">
             <a
               href={SITE_CONFIG.telHref}
-              className="hidden items-center gap-2 text-sm text-white/80 transition-colors hover:text-gold-400 lg:flex"
+              className="hidden items-center gap-2 text-sm text-white/80 transition-colors hover:text-steel-400 lg:flex"
             >
               <Phone size={14} />
               <span className="tracking-wider">{SITE_CONFIG.tel}</span>
             </a>
             <button
-              className="text-white/80 transition-colors hover:text-gold-400 md:hidden"
+              className="text-white/80 transition-colors hover:text-steel-400 md:hidden"
               onClick={() => setIsMobileOpen(true)}
               aria-label="メニューを開く"
             >

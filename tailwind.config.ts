@@ -9,75 +9,34 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // ブランドカラー：ダークネイビー × ゴールド × オフホワイト
-        navy: {
-          50:  "#eef1f7",
-          100: "#d5dcea",
-          200: "#adb9d5",
-          300: "#7e93bb",
-          400: "#5670a1",
-          500: "#3a5287",
-          600: "#2c3f6e",
-          700: "#1e2d55",
-          800: "#111d3c",
-          900: "#0a1128",
-          950: "#050915",
+        // ブランドカラー：ロゴと同じ黒と白。steel は金属のグレー
+        ink: {
+          50:  "#f3f3f4",
+          100: "#e3e3e5",
+          200: "#cbcbce",
+          300: "#8e8e94",
+          400: "#6c6c72",
+          500: "#54545a",
+          600: "#424247",
+          700: "#2b2b2f",
+          800: "#19191b",
+          900: "#0d0d0e",
+          950: "#050506",
         },
-        gold: {
-          50:  "#fdf8ec",
-          100: "#f9edcc",
-          200: "#f3d990",
-          300: "#ecc454",
-          400: "#e4ae2a",
-          500: "#c9921a",
-          600: "#a87114",
-          700: "#865211",
-          800: "#6b3f14",
-          900: "#593515",
-          950: "#321a07",
+        steel: {
+          400: "#f1f1f3",
+          500: "#85858c",
+          600: "#19191b",
         },
-        cream: "#faf8f5",
-        cyan: {
-          300: "#67e8f9",
-          400: "#22d3ee",
-          500: "#06b6d4",
-        },
-        purple: {
-          600: "#9333ea",
-          700: "#7e22ce",
-          800: "#6b21a8",
-        },
+        cream: "#f6f6f7",
       },
       fontFamily: {
-        sans: ["var(--font-noto-sans-jp)", "var(--font-inter)", "sans-serif"],
-        display: ["var(--font-cormorant)", "serif"],
+        sans: ["var(--font-noto-sans-jp)", "Hiragino Sans", "sans-serif"],
+        display: ["var(--font-archivo)", "var(--font-noto-sans-jp)", "sans-serif"],
       },
       backgroundImage: {
         "gradient-brand":
-          "linear-gradient(135deg, #0a1128 0%, #1e2d55 50%, #2c3f6e 100%)",
-        "gradient-gold":
-          "linear-gradient(135deg, #ecc454 0%, #c9921a 100%)",
-        "gradient-tech":
-          "linear-gradient(135deg, #050915 0%, #0a1128 40%, #150a2a 70%, #0d1a3d 100%)",
-      },
-      animation: {
-        "fade-up": "fadeUp 0.6s ease-out forwards",
-        "fade-in": "fadeIn 0.6s ease-out forwards",
-        "pulse-slow": "pulseSlow 5s ease-in-out infinite",
-      },
-      keyframes: {
-        fadeUp: {
-          "0%": { opacity: "0", transform: "translateY(24px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-        fadeIn: {
-          "0%": { opacity: "0" },
-          "100%": { opacity: "1" },
-        },
-        pulseSlow: {
-          "0%, 100%": { opacity: "0.2" },
-          "50%": { opacity: "0.5" },
-        },
+          "radial-gradient(80% 110% at 50% 145%, #6c6c72 0%, #19191b 50%, #050506 85%)",
       },
     },
   },

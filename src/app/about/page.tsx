@@ -52,10 +52,9 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       {/* ページヒーロー */}
-      <section className="bg-gradient-brand pt-32 pb-16 text-center">
+      <section className="bg-gradient-brand bg-no-repeat px-5 pt-32 pb-16 text-center">
         <AnimatedSection>
-          <p className="text-xs font-medium tracking-[0.5em] text-gold-400 uppercase">About</p>
-          <h1 className="mt-4 text-3xl font-bold tracking-widest text-white md:text-4xl">
+          <h1 className="text-3xl sm:text-4xl font-black leading-tight tracking-tight text-white md:text-6xl">
             サロンについて
           </h1>
         </AnimatedSection>
@@ -68,8 +67,8 @@ export default function AboutPage() {
             <SectionHeader en="Our Concept" ja="サロンコンセプト" />
           </AnimatedSection>
           <AnimatedSection delay={100}>
-            <p className="mt-8 text-sm leading-[2.2] text-navy-600">
-              <strong className="font-bold text-navy-900">美men（びめん）</strong>は、
+            <p className="mt-8 text-sm leading-[2.2] text-ink-600">
+              <strong className="font-bold text-ink-900">美men（びめん）</strong>は、
               郡山市で活躍する男性の「外見への自信」をサポートするメンズ専門美容サロンです。
               <br /><br />
               「美容に興味はあるけれど、女性向けサロンには入りにくい」という男性の声から生まれた、
@@ -85,7 +84,7 @@ export default function AboutPage() {
       </section>
 
       {/* バリュー */}
-      <section className="bg-navy-950 section-padding">
+      <section className="bg-ink-950 section-padding">
         <div className="container-wide">
           <AnimatedSection>
             <SectionHeader en="Our Values" ja="こだわり" light />
@@ -95,11 +94,11 @@ export default function AboutPage() {
             {VALUES.map((v, i) => (
               <AnimatedSection key={v.title} delay={i * 100}>
                 <div className="border border-white/10 p-8">
-                  <v.icon size={28} className="text-gold-400" />
+                  <v.icon size={28} className="text-steel-400" />
                   <h3 className="mt-5 text-lg font-bold tracking-wider text-white">
                     {v.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-loose text-white/50">{v.body}</p>
+                  <p className="mt-3 text-sm leading-loose text-white/60">{v.body}</p>
                 </div>
               </AnimatedSection>
             ))}
@@ -112,7 +111,7 @@ export default function AboutPage() {
         <div className="container-narrow text-center">
           <AnimatedSection>
             <SectionHeader en="Staff" ja="スタッフ紹介" center />
-            <p className="mt-6 text-sm leading-loose text-navy-400">
+            <p className="mt-6 text-sm leading-loose text-ink-400">
               ※ スタッフ情報は追加次第掲載予定です。
               <br />
               <span className="text-xs">（public/images/about/ に写真画像を配置してください）</span>

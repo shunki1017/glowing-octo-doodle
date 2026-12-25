@@ -1,114 +1,52 @@
 import Link from "next/link";
-import { ArrowRight, Zap, Sparkles, Smile, Activity } from "lucide-react";
-import { MENU_CATEGORIES } from "@/constants/menu";
-import { SectionHeader } from "@/components/ui/SectionHeader";
-import { AnimatedSection } from "@/components/ui/AnimatedSection";
-import { Badge } from "@/components/ui/Badge";
-import { formatPrice, calcDiscountedPrice } from "@/lib/utils";
-import type { IconName } from "@/types/menu";
-
-const ICON_MAP: Record<IconName, React.ElementType> = {
-  zap: Zap,
-  sparkles: Sparkles,
-  smile: Smile,
-  activity: Activity,
-};
+import { ArrowRight } from "lucide-react";
+import { DETAIL_PAGE_MAP, MENU_CATEGORIES } from "@/constants/menu";
+import { PriceFinder } from "@/components/menu/PriceFinder";
+import { formatPrice } from "@/lib/utils";
 
 export function MenuSection() {
+  const [hair, ...others] = MENU_CATEGORIES;
+
   return (
-    <section className="bg-cream section-padding">
+    <section className="bg-ink-950 px-5 py-24 text-white sm:px-8 md:py-36 lg:px-12">
       <div className="container-wide">
-        <AnimatedSection>
-          <SectionHeader
-            en="Menu & Price"
-            ja="メニュー・料金"
-            description="すべてのメニューは都度払い。高額なコース契約は一切ありません。"
-          />
-        </AnimatedSection>
+        <h2 className="text-4xl font-black leading-tight tracking-tight md:text-6xl">
+          部位を選べば、
+          <br />
+          料金がわかる。
+        </h2>
+        <p className="mt-6 max-w-xl text-sm leading-7 text-white/70">{hair.description}</p>
 
-        <div className="mt-16 grid gap-8 md:grid-cols-2">
-          {MENU_CATEGORIES.map((category, i) => {
-            const Icon = ICON_MAP[category.icon];
-            return (
-              <AnimatedSection key={category.id} delay={i * 100}>
-                <div className="bg-white p-8 shadow-sm">
-                  {/* カテゴリヘッダー */}
-                  <div className="flex items-center gap-3 border-b border-navy-100 pb-5">
-                    <div className="rounded-full bg-navy-950 p-2.5 text-gold-400">
-                      <Icon size={16} />
-                    </div>
-                    <div>
-                      <p className="text-[10px] tracking-[0.3em] text-navy-400 uppercase">
-                        {category.nameEn}
-                      </p>
-                      <h3 className="text-lg font-bold tracking-wider text-navy-900">
-                        {category.name}
-                      </h3>
-                    </div>
-                  </div>
-
-                  {/* 料金リスト */}
-                  <ul className="mt-5 space-y-3">
-                    {category.items.slice(0, 3).map((item) => (
-                      <li key={item.id} className="flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                          <span className="text-sm text-navy-700">{item.name}</span>
-                          {item.popular && (
-                            <Badge variant="gold">人気</Badge>
-                          )}
-                          {item.badge && (
-                            <Badge variant="outline">{item.badge}</Badge>
-                          )}
-                        </div>
-                        <div className="text-right">
-                          {item.originalPrice && (
-                            <span className="block text-xs text-navy-300 line-through">
-                              {formatPrice(item.originalPrice)}
-                            </span>
-                          )}
-                          <span className="font-bold text-navy-900">
-                            {formatPrice(item.price)}
-                          </span>
-                          <span className="ml-1 text-xs text-navy-400">/{item.unit}</span>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* 新規割引バッジ */}
-                  {category.newClientDiscount && (
-                    <div className="mt-5 bg-navy-950 px-4 py-3">
-                      <p className="text-[10px] tracking-[0.3em] text-gold-400 uppercase">
-                        New Client Discount
-                      </p>
-                      <div className="mt-2 flex gap-3">
-                        {category.newClientDiscount.map((d) => (
-                          <span
-                            key={d.session}
-                            className="text-xs text-white/70"
-                          >
-                            {d.session}回目 <strong className="text-gold-400">{d.discountRate}% OFF</strong>
-                          </span>
-                        ))}
-                      </div>
-                      <p className="mt-1 text-xs text-white/40">
-                        例：Aパーツ {formatPrice(4400)} →
-                        初回 {formatPrice(calcDiscountedPrice(4400, 80))}
-                      </p>
-                    </div>
-                  )}
-                </div>
-              </AnimatedSection>
-            );
-          })}
+        <div className="mt-14 md:mt-20">
+          <PriceFinder />
         </div>
+        <Link href={DETAIL_PAGE_MAP[hair.id]} className="btn-outline mt-12">
+          光脱毛の詳細・料金を見る
+          <ArrowRight size={16} />
+        </Link>
 
-        <AnimatedSection className="mt-10 text-center">
-          <Link href="/menu" className="btn-primary">
-            <span>全メニューを見る</span>
-            <ArrowRight size={16} />
-          </Link>
-        </AnimatedSection>
+        <h2 className="mt-28 text-2xl font-black tracking-tight md:mt-40 md:text-3xl">脱毛以外のメニュー</h2>
+        <ul className="mt-8 border-t border-white/25">
+          {others.map((category) => (
+            <li key={category.id} className="border-b border-white/25">
+              <Link
+                href={DETAIL_PAGE_MAP[category.id]}
+                className="group relative isolate grid gap-3 py-8 transition-[color,padding] duration-300 before:absolute before:inset-y-0 before:-inset-x-5 before:-z-10 before:origin-left before:scale-x-0 before:bg-white before:transition-transform before:duration-300 before:ease-out hover:text-ink-950 hover:before:scale-x-100 focus-visible:text-ink-950 focus-visible:before:scale-x-100 md:grid-cols-[1.5fr_1fr_auto] md:items-center md:gap-10"
+              >
+                <h3 className="text-2xl font-black tracking-tight md:text-4xl">{category.name}</h3>
+                <p className="text-sm leading-7 opacity-75">{category.description}</p>
+                <p className="numeral whitespace-nowrap text-2xl md:text-right">
+                  {formatPrice(Math.min(...category.items.map((i) => i.price)))}
+                  <span className="ml-1 text-sm tracking-normal">〜</span>
+                </p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Link href="/menu" className="btn-primary mt-12">
+          全メニューを見る
+          <ArrowRight size={16} />
+        </Link>
       </div>
     </section>
   );

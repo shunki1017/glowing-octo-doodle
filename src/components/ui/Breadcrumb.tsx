@@ -12,10 +12,10 @@ type BreadcrumbProps = {
 
 export function Breadcrumb({ items }: BreadcrumbProps) {
   return (
-    <nav aria-label="パンくずリスト" className="bg-navy-950/50 px-4 pt-24 pb-0">
-      <ol className="container-narrow flex flex-wrap items-center gap-1 text-xs text-white/40">
+    <nav aria-label="パンくずリスト" className="relative -mb-px bg-ink-950 px-5 pt-24 pb-px">
+      <ol className="container-narrow flex flex-wrap items-center gap-1 text-xs text-white/60">
         <li>
-          <Link href="/" className="transition-colors hover:text-gold-400">
+          <Link href="/" className="transition-colors hover:text-steel-400">
             ホーム
           </Link>
         </li>
@@ -23,7 +23,7 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
           <li key={i} className="flex items-center gap-1">
             <ChevronRight size={12} className="shrink-0" />
             {item.href ? (
-              <Link href={item.href} className="transition-colors hover:text-gold-400">
+              <Link href={item.href} className="transition-colors hover:text-steel-400">
                 {item.label}
               </Link>
             ) : (

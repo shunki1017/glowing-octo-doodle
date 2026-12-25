@@ -51,11 +51,11 @@ export function ContactForm() {
   if (isSubmitted) {
     return (
       <div className="flex flex-col items-center justify-center gap-4 py-16 text-center">
-        <CheckCircle size={48} className="text-gold-500" />
-        <p className="text-lg font-bold tracking-widest text-navy-900">
+        <CheckCircle size={48} className="text-steel-500" />
+        <p className="text-lg font-bold tracking-widest text-ink-900">
           お問い合わせを受け付けました
         </p>
-        <p className="text-sm text-navy-500">
+        <p className="text-sm text-ink-500">
           通常2営業日以内にご連絡いたします。しばらくお待ちください。
         </p>
       </div>
@@ -66,7 +66,7 @@ export function ContactForm() {
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
       {/* お名前 */}
       <div>
-        <label className="mb-1 block text-xs font-medium tracking-widest text-navy-700">
+        <label className="mb-1 block text-xs font-medium tracking-widest text-ink-700">
           お名前 <span className="text-red-500">*</span>
         </label>
         <input
@@ -74,8 +74,8 @@ export function ContactForm() {
           type="text"
           placeholder="山田 太郎"
           className={cn(
-            "w-full border px-4 py-3 text-sm outline-none transition-colors focus:border-gold-400",
-            errors.name ? "border-red-400" : "border-navy-200"
+            "w-full border px-4 py-3 text-sm outline-none transition-colors focus:border-ink-950",
+            errors.name ? "border-red-400" : "border-ink-200"
           )}
         />
         {errors.name && (
@@ -85,7 +85,7 @@ export function ContactForm() {
 
       {/* メールアドレス */}
       <div>
-        <label className="mb-1 block text-xs font-medium tracking-widest text-navy-700">
+        <label className="mb-1 block text-xs font-medium tracking-widest text-ink-700">
           メールアドレス <span className="text-red-500">*</span>
         </label>
         <input
@@ -96,8 +96,8 @@ export function ContactForm() {
           type="email"
           placeholder="example@email.com"
           className={cn(
-            "w-full border px-4 py-3 text-sm outline-none transition-colors focus:border-gold-400",
-            errors.email ? "border-red-400" : "border-navy-200"
+            "w-full border px-4 py-3 text-sm outline-none transition-colors focus:border-ink-950",
+            errors.email ? "border-red-400" : "border-ink-200"
           )}
         />
         {errors.email && (
@@ -107,27 +107,27 @@ export function ContactForm() {
 
       {/* 電話番号 */}
       <div>
-        <label className="mb-1 block text-xs font-medium tracking-widest text-navy-700">
+        <label className="mb-1 block text-xs font-medium tracking-widest text-ink-700">
           電話番号（任意）
         </label>
         <input
           {...register("tel")}
           type="tel"
           placeholder="024-000-0000"
-          className="w-full border border-navy-200 px-4 py-3 text-sm outline-none transition-colors focus:border-gold-400"
+          className="w-full border border-ink-200 px-4 py-3 text-sm outline-none transition-colors focus:border-ink-950"
         />
       </div>
 
       {/* 気になるメニュー */}
       <div>
-        <label className="mb-1 block text-xs font-medium tracking-widest text-navy-700">
+        <label className="mb-1 block text-xs font-medium tracking-widest text-ink-700">
           気になるメニュー <span className="text-red-500">*</span>
         </label>
         <select
           {...register("menu", { required: "メニューを選択してください" })}
           className={cn(
-            "w-full border px-4 py-3 text-sm outline-none transition-colors focus:border-gold-400",
-            errors.menu ? "border-red-400" : "border-navy-200"
+            "w-full border px-4 py-3 text-sm outline-none transition-colors focus:border-ink-950",
+            errors.menu ? "border-red-400" : "border-ink-200"
           )}
         >
           <option value="">選択してください</option>
@@ -142,14 +142,14 @@ export function ContactForm() {
 
       {/* メッセージ */}
       <div>
-        <label className="mb-1 block text-xs font-medium tracking-widest text-navy-700">
+        <label className="mb-1 block text-xs font-medium tracking-widest text-ink-700">
           ご質問・ご要望
         </label>
         <textarea
           {...register("message")}
           rows={5}
           placeholder="ご質問・ご希望の施術内容などをご記入ください。"
-          className="w-full border border-navy-200 px-4 py-3 text-sm outline-none transition-colors focus:border-gold-400 resize-none"
+          className="w-full border border-ink-200 px-4 py-3 text-sm outline-none transition-colors focus:border-ink-950 resize-none"
         />
       </div>
 
@@ -159,10 +159,10 @@ export function ContactForm() {
           {...register("privacyAgreed", { required: "プライバシーポリシーへの同意が必要です" })}
           type="checkbox"
           id="privacy"
-          className="mt-0.5 accent-gold-500"
+          className="mt-0.5 accent-steel-500"
         />
-        <label htmlFor="privacy" className="text-xs leading-loose text-navy-500">
-          <a href="/privacy" className="underline hover:text-gold-600">プライバシーポリシー</a>
+        <label htmlFor="privacy" className="text-xs leading-loose text-ink-500">
+          <a href="/privacy" className="underline hover:text-steel-600">プライバシーポリシー</a>
           に同意の上、送信します。 <span className="text-red-500">*</span>
         </label>
       </div>
